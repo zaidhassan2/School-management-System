@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f0f4f9">
+  <meta name="description" content="Messages — direct communications with professors, project teammates, and faculty in Elevar.">
+  <title>Messages — Elevar</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 2.5 20.3 11l9.2 1.4-6.7 6.4 1.7 9.1-8.5-4.6-8.5 4.6 1.7-9.1-6.7-6.4L11.7 11 16 2.5Z" fill="currentColor"/><path d="m16 9.2 1.8 3.8 4.1.6-3 2.9.7 4.1-3.6-2-3.6 2 .7-4.1-3-2.9 4.1-.6L16 9.2Z" fill="var(--logo-cut, #fff)"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.57 15 1.7 1.7 0 0 0 3 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.57 1.7 1.7 0 0 0 10 3V3h4v.08a1.7 1.7 0 0 0 1.06 1.52 1.7 1.7 0 0 0 1.88-.34L17 4.2 19.83 7l-.06.06A1.7 1.7 0 0 0 19.43 9 1.7 1.7 0 0 0 21 10h.08v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 1.2-3.1 1.8 1.8 0 0 1 1.2-3.1H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><path d="M7.5 10h.01M10 6.5h.01M14.5 6.5h.01M17 10h.01"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  </svg>
+
+  <div class="page dashboard-page is-active" id="dashboard-page" aria-label="Messages">
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+
+    <aside class="dash-sidebar" data-sidebar>
+      <div class="dash-sidebar-header">
+        <a class="dash-brand" href="index.html" title="Back to website">
+          <span class="dash-brand-icon"><svg class="icon"><use href="#i-logo"/></svg></span>
+          <span>elevar<span class="brand-dot">.</span></span>
+        </a>
+      </div>
+
+      <nav class="dash-nav" aria-label="Sidebar navigation">
+        <a class="dash-nav-item" href="dashboard.html" data-dash-tab="dashboard">
+          <svg class="icon"><use href="#i-grid"/></svg>
+          <span>Dashboard</span>
+          <svg class="icon chevron"><use href="#i-down"/></svg>
+        </a>
+
+        <a class="dash-nav-item" href="classes.html" data-dash-tab="classes">
+          <svg class="icon"><use href="#i-book"/></svg>
+          <span>My Classes</span>
+        </a>
+
+        <a class="dash-nav-item" href="grades.html" data-dash-tab="grades">
+          <svg class="icon"><use href="#i-clipboard"/></svg>
+          <span>My Grades</span>
+        </a>
+
+        <a class="dash-nav-item" href="schedule.html" data-dash-tab="schedule">
+          <svg class="icon"><use href="#i-calendar"/></svg>
+          <span>Schedule</span>
+        </a>
+
+        <a class="dash-nav-item is-active" href="messages.html" data-dash-tab="messages" aria-current="page">
+          <svg class="icon"><use href="#i-mail"/></svg>
+          <span>Messages</span>
+          <span class="dash-nav-badge" data-unread-badge>6</span>
+        </a>
+
+        <a class="dash-nav-item" href="settings.html" data-dash-tab="settings">
+          <svg class="icon"><use href="#i-settings"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="dash-sidebar-footer">
+        <a class="dash-sidebar-user" href="settings.html">
+          <span class="dash-sidebar-avatar" data-user-initials>AM</span>
+          <div class="dash-sidebar-user-meta">
+            <b data-user-name>Alex Morgan</b>
+            <small data-user-role>Administrator</small>
+          </div>
+        </a>
+        <button class="dash-customize-btn" data-customizer-open>
+          <svg class="icon"><use href="#i-palette"/></svg>
+          <span>Customize</span>
+        </button>
+        <button class="dash-logout-btn" data-logout>
+          <svg class="icon"><use href="#i-logout"/></svg>
+          <span>Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="dash-main-area">
+      <header class="dash-mobile-bar">
+        <button class="icon-button dash-menu-toggle" data-sidebar-toggle aria-label="Toggle menu">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+        <div class="dash-mobile-title">
+          <span class="dash-brand-icon mini"><svg class="icon"><use href="#i-logo"/></svg></span>
+          <b>elevar.</b>
+        </div>
+        <a class="dash-mobile-profile" href="settings.html" aria-label="Open profile">
+          <span data-user-initials>AM</span>
+        </a>
+      </header>
+
+      <div class="dash-view is-active" id="dash-view-messages">
+        <div class="dash-section-header">
+          <div>
+            <h1 class="dash-page-title">Messages <span class="dash-badge-pill" data-unread-badge>6</span></h1>
+            <p class="dash-sub-desc">Direct communications with professors, project teammates, and faculty</p>
+          </div>
+          <button class="button button-small" id="new-message-btn"><svg class="icon"><use href="#i-plus"/></svg> New Message</button>
+        </div>
+
+        <div class="dash-messages-container">
+          <!-- Messages List (Left) -->
+          <div class="dash-msg-threads">
+            <div class="dash-msg-thread-search">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input type="text" id="thread-search-input" placeholder="Search conversations...">
+            </div>
+
+            <div class="dash-thread-item is-active" data-teacher-thread="Dr. Alice Roberts">
+              <div class="dash-thread-avatar">AR</div>
+              <div class="dash-thread-content">
+                <div class="dash-thread-top">
+                  <b>Dr. Alice Roberts</b>
+                  <small>14:22</small>
+                </div>
+                <p>Great progress on your Neural Networks draft. Let's discuss attention heads in lab.</p>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+
+            <div class="dash-thread-item" data-teacher-thread="Prof. John Smith">
+              <div class="dash-thread-avatar avatar-blue">JS</div>
+              <div class="dash-thread-content">
+                <div class="dash-thread-top">
+                  <b>Prof. John Smith</b>
+                  <small>11:05</small>
+                </div>
+                <p>Your essay on AI Ethics and alignment scored 98%. Excellent arguments.</p>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+
+            <div class="dash-thread-item" data-teacher-thread="Mr. Peter Green">
+              <div class="dash-thread-avatar avatar-green">PG</div>
+              <div class="dash-thread-content">
+                <div class="dash-thread-top">
+                  <b>Mr. Peter Green</b>
+                  <small>09:40</small>
+                </div>
+                <p>Remember to update your OpenCV conda environment before tomorrow's class.</p>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+
+            <div class="dash-thread-item" data-teacher-thread="Prof. Michael Brown">
+              <div class="dash-thread-avatar avatar-purple">MB</div>
+              <div class="dash-thread-content">
+                <div class="dash-thread-top">
+                  <b>Prof. Michael Brown</b>
+                  <small>Yesterday</small>
+                </div>
+                <p>The clustering benchmarks dataset has been uploaded to the shared repository.</p>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+
+            <div class="dash-thread-item" data-teacher-thread="AI Robotics Team">
+              <div class="dash-thread-avatar avatar-orange">RT</div>
+              <div class="dash-thread-content">
+                <div class="dash-thread-top">
+                  <b>AI Robotics Team</b>
+                  <small>2d ago</small>
+                </div>
+                <p>Team sync scheduled for Saturday 10 AM in the Innovation Lab.</p>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+
+            <div class="dash-thread-item" data-teacher-thread="Academic Registrar">
+              <div class="dash-thread-avatar avatar-gray">NA</div>
+              <div class="dash-thread-content">
+                <div class="dash-thread-top">
+                  <b>Academic Registrar</b>
+                  <small>3d ago</small>
+                </div>
+                <p>Official course registrations for Semester 2 have been approved.</p>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+          </div>
+
+          <!-- Active Conversation Window (Right) -->
+          <div class="dash-chat-window">
+            <div class="dash-chat-header">
+              <div class="dash-chat-peer">
+                <div class="dash-thread-avatar" id="chat-peer-avatar">AR</div>
+                <div>
+                  <b id="chat-peer-name">Dr. Alice Roberts</b>
+                  <small id="chat-peer-role">Professor · Neural Networks &amp; Deep Learning · <i class="online-indicator"></i> Active now</small>
+                </div>
+              </div>
+              <div class="dash-chat-tools">
+                <button class="icon-button" data-toast="Voice call feature connecting..." aria-label="Call"><svg class="icon"><use href="#i-bell"/></svg></button>
+                <button class="icon-button" id="chat-details-btn" aria-label="Details"><svg class="icon"><use href="#i-more"/></svg></button>
+              </div>
+            </div>
+
+            <div class="dash-chat-messages" id="chat-messages-container">
+              <div class="dash-bubble dash-bubble-peer">
+                <p>Hello Alex! I reviewed your project submission on "AI and Sustainable Energy: Powering a Greener Future".</p>
+                <small>14:15</small>
+              </div>
+
+              <div class="dash-bubble dash-bubble-peer">
+                <p>The mathematical formulation for the wind turbine power forecasting model using LSTM and Transformer encoders is exceptionally thorough.</p>
+                <small>14:18</small>
+              </div>
+
+              <div class="dash-bubble dash-bubble-self">
+                <p>Thank you Dr. Roberts! I incorporated the self-attention mechanism we discussed in Wednesday's lecture to capture multi-horizon seasonal weather spikes.</p>
+                <small>14:20</small>
+              </div>
+
+              <div class="dash-bubble dash-bubble-peer">
+                <p>Great progress on your Neural Networks draft. Let's discuss attention heads in lab during today's 18:00 session!</p>
+                <small>14:22</small>
+              </div>
+            </div>
+
+            <form class="dash-chat-composer" id="dash-chat-form">
+              <input type="text" id="dash-chat-input" placeholder="Type a message to Dr. Alice Roberts..." autocomplete="off">
+              <button type="submit" class="button button-small">Send <svg class="icon"><use href="#i-arrow"/></svg></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="dash-modal-backdrop" id="dash-modal-backdrop" aria-hidden="true">
+    <div class="dash-modal" role="dialog" aria-modal="true" aria-labelledby="dash-modal-title">
+      <div class="dash-modal-head">
+        <h3 id="dash-modal-title">Details</h3>
+        <button class="icon-button" data-modal-close aria-label="Close modal"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="dash-modal-body" id="dash-modal-body"></div>
+      <div class="dash-modal-footer" id="dash-modal-footer"></div>
+    </div>
+  </div>
+
+  <aside class="customizer" data-customizer-panel aria-label="Customize dashboard" aria-hidden="true">
+    <div class="customizer-head"><div><span class="feature-icon mini"><svg class="icon"><use href="#i-palette"/></svg></span><div><h2>Make it yours</h2><p>Customize your workspace</p></div></div><button class="icon-button" data-customizer-close aria-label="Close customizer"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="customizer-section"><label>Accent color</label><div class="accent-options"><button class="accent-swatch is-active" data-accent="indigo" style="--swatch:#6d5ce7" aria-label="Indigo accent"></button><button class="accent-swatch" data-accent="emerald" style="--swatch:#169b78" aria-label="Emerald accent"></button><button class="accent-swatch" data-accent="coral" style="--swatch:#e66a55" aria-label="Coral accent"></button><button class="accent-swatch" data-accent="ocean" style="--swatch:#2684d8" aria-label="Ocean accent"></button><button class="accent-swatch" data-accent="violet" style="--swatch:#a159d1" aria-label="Violet accent"></button></div></div>
+    <div class="customizer-section"><label>Appearance</label><div class="appearance-options"><button class="is-active" data-appearance="light"><svg class="icon"><use href="#i-sun"/></svg> Light</button><button data-appearance="dark"><svg class="icon"><use href="#i-moon"/></svg> Dark</button></div></div>
+    <div class="customizer-section"><label>Corner style</label><div class="radius-options"><button class="is-active" data-radius="soft">Soft</button><button data-radius="round">Round</button><button data-radius="sharp">Sharp</button></div></div>
+    <div class="customizer-section"><label>Layout density</label><div class="density-options"><button class="is-active" data-density="comfortable">Comfortable</button><button data-density="compact">Compact</button></div></div>
+    <div class="customizer-preview"><span class="preview-dot"></span><div><b>Live preview</b><small>Changes apply instantly</small></div><svg class="icon"><use href="#i-check-circle"/></svg></div>
+    <button class="button button-secondary button-full" data-customizer-reset>Reset to default</button>
+  </aside>
+  <div class="toast" data-toast-message role="status" aria-live="polite"><span><svg class="icon"><use href="#i-check-circle"/></svg></span><p></p></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

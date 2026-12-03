@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Elevar is a beautifully simple school management platform for admissions, academics, attendance, fees, and family communication.">
+  <title>Elevar — A brighter way to run your school</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 2.5 20.3 11l9.2 1.4-6.7 6.4 1.7 9.1-8.5-4.6-8.5 4.6 1.7-9.1-6.7-6.4L11.7 11 16 2.5Z" fill="currentColor"/><path d="m16 9.2 1.8 3.8 4.1.6-3 2.9.7 4.1-3.6-2-3.6 2 .7-4.1-3-2.9 4.1-.6L16 9.2Z" fill="var(--logo-cut, #fff)"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6V6Z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.3 3.7L17 8l-3.7 1.3L12 13l-1.3-3.7L7 8l3.7-1.3L12 3ZM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14ZM5 14l.7 1.8L7.5 16.5l-1.8.7L5 19l-.7-1.8-1.8-.7 1.8-.7L5 14Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.4c0 4.5 3.2 7.8 7.5 9.6 4.3-1.8 7.5-5.1 7.5-9.6V6L12 3Z"/><path d="m9 12 2 2 4-5"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V6a2 2 0 0 0-2-2H5a3 3 0 0 0 0 6h15v10H5a3 3 0 0 1-3-3V7"/><path d="M20 12h-5a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-graduation" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9ZM6 11.5V17c3 2 9 2 12 0v-5.5M22 9v7"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-10M15 5h6v6"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></symbol>
+  </svg>
+
+  <main id="app">
+    <div class="page landing-page is-active" id="landing-page" aria-label="Elevar home">
+      <header class="site-header">
+        <div class="container nav-wrap">
+          <a class="brand" href="index.html" aria-label="Elevar home">
+            <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+            <span>elevar<span class="brand-dot">.</span></span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main navigation">
+            <a href="#product">Platform</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#stories">Stories</a>
+            <a href="#pricing">Pricing</a>
+          </nav>
+          <div class="nav-actions">
+            <a class="text-button" href="login.html">Log in</a>
+            <a class="button button-small" href="login.html">Get started <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+          <button class="icon-button mobile-menu-button" aria-label="Open menu" data-mobile-menu><svg class="icon"><use href="#i-menu"/></svg></button>
+        </div>
+        <div class="mobile-nav" data-mobile-nav>
+          <a href="#product">Platform</a><a href="#solutions">Solutions</a><a href="#stories">Stories</a><a href="#pricing">Pricing</a>
+          <a class="button" href="login.html">Log in</a>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> The school OS, reimagined</div>
+            <h1>A brighter way to run your <span class="highlight-word">school.<svg viewBox="0 0 260 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12C70 2 171 3 256 9"/></svg></span></h1>
+            <p class="hero-description">Bring students, teachers, families, and everyday operations into one thoughtful platform — so your school can focus on what matters most.</p>
+            <div class="hero-actions">
+              <a class="button button-large" href="login.html">Explore the platform <svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a class="watch-button" href="dashboard.html" data-demo><span class="play-circle"><svg class="icon"><use href="#i-play"/></svg></span> View live demo</a>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true"><span>AM</span><span>JC</span><span>SK</span><span>+</span></div>
+              <div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>Loved by <strong>2,400+</strong> school teams</p></div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="3D illustration of a modern school campus">
+            <div class="visual-glow"></div>
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <img class="campus-art" src="assets/elevar-campus.svg" alt="Isometric 3D school campus with students, trees, and books">
+            <div class="float-card attendance-float">
+              <span class="float-icon mint"><svg class="icon"><use href="#i-calendar"/></svg></span>
+              <div><span class="float-label">Attendance today</span><strong>96.8%</strong></div>
+              <span class="mini-trend"><svg class="icon"><use href="#i-trend"/></svg> 2.1%</span>
+            </div>
+            <div class="float-card fee-float">
+              <span class="float-icon lavender"><svg class="icon"><use href="#i-wallet"/></svg></span>
+              <div><span class="float-label">Fees collected</span><strong>$248,500</strong></div>
+              <div class="mini-progress"><span></span></div>
+            </div>
+            <div class="float-card admission-float">
+              <span class="float-icon peach"><svg class="icon"><use href="#i-graduation"/></svg></span>
+              <div><span class="float-label">New admissions</span><strong>128 students</strong></div>
+              <span class="float-spark"><svg class="icon"><use href="#i-sparkles"/></svg></span>
+            </div>
+            <span class="decor-dot dot-one"></span><span class="decor-dot dot-two"></span><span class="decor-plus">+</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip">
+        <div class="container">
+          <p>Powering brighter futures at forward-thinking schools</p>
+          <div class="school-logos">
+            <span><svg class="icon"><use href="#i-graduation"/></svg> Northwood</span>
+            <span><svg class="icon"><use href="#i-globe"/></svg> Oakridge</span>
+            <span><svg class="icon"><use href="#i-sparkles"/></svg> Brightside</span>
+            <span><svg class="icon"><use href="#i-book"/></svg> Atlas Academy</span>
+            <span><svg class="icon"><use href="#i-heart"/></svg> Riverstone</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features-section" id="product">
+        <div class="container">
+          <div class="section-heading centered">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> One connected campus</div>
+            <h2>Everything your school needs.<br>Nothing it doesn’t.</h2>
+            <p>Less admin. More momentum. Elevar brings your whole school together in one calm, beautifully organized workspace.</p>
+          </div>
+          <div class="bento-grid">
+            <article class="feature-card feature-large">
+              <div class="feature-copy"><span class="feature-tag">Overview</span><h3>Your entire campus, at a glance.</h3><p>Live insights across admissions, attendance, academics, and finance — without the spreadsheet maze.</p><a class="inline-link" href="dashboard.html" data-go="dashboard">Take a closer look <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+              <div class="mini-dashboard" aria-hidden="true">
+                <div class="mini-sidebar"><span class="mini-logo"></span><span></span><span></span><span></span><span></span></div>
+                <div class="mini-main"><div class="mini-top"><span></span><span></span></div><div class="mini-stats"><div><i></i><b></b></div><div><i></i><b></b></div><div><i></i><b></b></div></div><div class="mini-chart"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><defs><linearGradient id="miniFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c7cf0" stop-opacity=".35"/><stop offset="1" stop-color="#8c7cf0" stop-opacity="0"/></linearGradient></defs><path d="M0 84C25 78 34 45 58 52S91 79 116 55s27-40 52-27 31 38 55 22 40-34 77-39V100H0Z" fill="url(#miniFill)"/><path d="M0 84C25 78 34 45 58 52S91 79 116 55s27-40 52-27 31 38 55 22 40-34 77-39" fill="none" stroke="#7866e8" stroke-width="3"/></svg></div></div>
+              </div>
+            </article>
+
+            <article class="feature-card attendance-feature">
+              <span class="feature-icon lavender"><svg class="icon"><use href="#i-calendar"/></svg></span>
+              <h3>Attendance, minus the paperwork.</h3>
+              <p>Mark a whole class in seconds and keep families informed automatically.</p>
+              <div class="attendance-demo" aria-hidden="true"><div class="attendance-ring"><span>96.8<small>%</small></span></div><div class="attendance-legend"><span><i class="mint-dot"></i> Present <b>1,142</b></span><span><i class="peach-dot"></i> Absent <b>24</b></span><span><i class="lavender-dot"></i> Late <b>12</b></span></div></div>
+            </article>
+
+            <article class="feature-card finance-feature">
+              <span class="feature-icon mint"><svg class="icon"><use href="#i-wallet"/></svg></span>
+              <h3>Fees that feel effortless.</h3>
+              <p>Flexible plans, automated reminders, and a clear view of every payment.</p>
+              <div class="payment-demo" aria-hidden="true"><div><span>Term 2 collection</span><strong>92.4%</strong></div><div class="payment-bar"><span></span></div><div class="payment-meta"><span>$248,500 collected</span><span>$20,500 pending</span></div></div>
+            </article>
+
+            <article class="feature-card communication-feature">
+              <span class="feature-icon peach"><svg class="icon"><use href="#i-message"/></svg></span>
+              <h3>Keep every family in the loop.</h3>
+              <p>Send announcements, share progress, and build a stronger school community.</p>
+              <div class="message-demo" aria-hidden="true"><div class="message-bubble"><span class="message-avatar">JS</span><div><b>Grade 8 Science Fair</b><p>We’re so proud of our young innovators!</p></div></div><div class="message-bubble second"><span class="message-avatar lavender-avatar">NW</span><div><b>Northwood Academy</b><p>Thank you for the wonderful update.</p></div></div></div>
+            </article>
+
+            <article class="feature-card analytics-feature">
+              <span class="feature-icon sky"><svg class="icon"><use href="#i-chart"/></svg></span>
+              <h3>Turn insight into impact.</h3>
+              <p>Spot trends early and make confident decisions with reports that actually make sense.</p>
+              <div class="analytics-demo" aria-hidden="true"><div class="bar"><span style="height:38%"></span></div><div class="bar"><span style="height:56%"></span></div><div class="bar"><span style="height:47%"></span></div><div class="bar"><span style="height:76%"></span></div><div class="bar"><span style="height:64%"></span></div><div class="bar"><span style="height:92%"></span></div><div class="bar"><span style="height:82%"></span></div></div>
+            </article>
+
+            <article class="feature-card security-feature">
+              <span class="feature-icon lavender"><svg class="icon"><use href="#i-shield"/></svg></span>
+              <h3>Secure by design. Ready for every role.</h3>
+              <p>Granular permissions keep student data safe and give every staff member exactly what they need.</p>
+              <div class="security-demo" aria-hidden="true"><span><svg class="icon"><use href="#i-check"/></svg> Role-based access</span><span><svg class="icon"><use href="#i-check"/></svg> Encrypted records</span><span><svg class="icon"><use href="#i-check"/></svg> Complete audit trail</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dashboard-showcase" id="solutions">
+        <div class="container showcase-grid">
+          <div class="showcase-copy">
+            <div class="eyebrow light"><span class="eyebrow-dot"></span> Meet your command center</div>
+            <h2>A little less chaos.<br>A lot more clarity.</h2>
+            <p>Your morning starts with the big picture — then drills down to the one thing that needs your attention.</p>
+            <ul class="check-list">
+              <li><span><svg class="icon"><use href="#i-check"/></svg></span> A personalized dashboard for every role</li>
+              <li><span><svg class="icon"><use href="#i-check"/></svg></span> Real-time updates, not end-of-day surprises</li>
+              <li><span><svg class="icon"><use href="#i-check"/></svg></span> A workspace that feels calm, not complicated</li>
+            </ul>
+            <a class="button button-lime button-large" href="dashboard.html" data-go="dashboard">Open live dashboard <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="showcase-visual" aria-hidden="true">
+            <div class="showcase-window">
+              <div class="window-bar"><span></span><span></span><span></span><div>workspace.elevar.school</div></div>
+              <div class="showcase-app">
+                <div class="showcase-sidebar"><b>elevar.</b><span class="active"></span><span></span><span></span><span></span><span></span><div></div></div>
+                <div class="showcase-content">
+                  <div class="showcase-heading"><div><small>MONDAY, NOVEMBER 30</small><h4>Good morning, Alex</h4></div><span></span></div>
+                  <div class="showcase-stats">
+                    <div><i></i><small>Students</small><b>2,486</b><em>+12.4%</em></div>
+                    <div><i></i><small>Attendance</small><b>96.8%</b><em>+2.1%</em></div>
+                    <div><i></i><small>Fees</small><b>92.4%</b><em>On track</em></div>
+                    <div><i></i><small>Staff</small><b>148</b><em>Active</em></div>
+                  </div>
+                  <div class="showcase-panels">
+                    <div class="showcase-chart"><small>Enrollment trends</small><svg viewBox="0 0 240 100" preserveAspectRatio="none"><defs><linearGradient id="showFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ef70" stop-opacity=".45"/><stop offset="1" stop-color="#c9ef70" stop-opacity="0"/></linearGradient></defs><path d="M0 84C35 76 55 48 88 54S145 78 180 42s38-28 60-32V100H0Z" fill="url(#showFill)"/><path d="M0 84C35 76 55 48 88 54S145 78 180 42s38-28 60-32" fill="none" stroke="#9ac836" stroke-width="3"/></svg></div>
+                    <div class="showcase-list"><small>Today’s schedule</small><span><i></i><div><b>Leadership sync</b><small>09:00 · Room 204</small></div></span><span><i></i><div><b>Curriculum review</b><small>10:30 · Hall B</small></div></span><span><i></i><div><b>Parent conference</b><small>11:30 · Main office</small></div></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="showcase-float"><span class="float-icon mint"><svg class="icon"><use href="#i-check-circle"/></svg></span><div><strong>All systems in sync</strong><small>Last updated just now</small></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stories-section" id="stories">
+        <div class="container story-grid">
+          <div class="story-visual" aria-hidden="true"><div class="story-blob"></div><div class="quote-card"><svg class="quote-mark">“</svg><p>Elevar gave us back the one thing we never had enough of — time with our students.</p><div class="quote-author"><span>AM</span><div><b>Alicia Morgan</b><small>Principal, Northwood Academy</small></div></div></div><div class="story-stat"><strong>12 hrs</strong><span>saved every week</span></div></div>
+          <div class="story-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> Built around real schools</div><h2>Less time managing school.<br>More time changing lives.</h2><p>From the front office to the classroom, Elevar removes the friction that slows great schools down.</p><div class="story-metrics"><div><strong>42%</strong><span>less admin work</span></div><div><strong>3.2×</strong><span>faster reporting</span></div><div><strong>98%</strong><span>staff adoption</span></div></div><a class="inline-link" href="dashboard.html" data-go="dashboard">Explore live dashboard <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </section>
+
+      <section class="section cta-section" id="pricing">
+        <div class="container">
+          <div class="cta-card">
+            <div class="cta-orb orb-left"></div><div class="cta-orb orb-right"></div>
+            <div class="eyebrow light centered-eyebrow"><span class="eyebrow-dot"></span> Your school’s next chapter</div>
+            <h2>Ready to make school feel simpler?</h2>
+            <p>Take a look around. Your brighter school day starts here.</p>
+            <div class="cta-actions"><a class="button button-lime button-large" href="login.html">Get started with Elevar <svg class="icon"><use href="#i-arrow"/></svg></a><a class="button button-ghost-light button-large" href="dashboard.html" data-demo>Explore the demo</a></div>
+            <small>No credit card required · Set up in minutes · Cancel anytime</small>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span><span>elevar<span class="brand-dot">.</span></span></a><p>A brighter way to run your school.</p><div class="socials"><a href="#footer" data-toast="Elevar on LinkedIn" aria-label="LinkedIn">in</a><a href="#footer" data-toast="Elevar on Instagram" aria-label="Instagram">ig</a><a href="#footer" data-toast="Elevar on X" aria-label="X">x</a></div></div>
+          <div><h4>Platform</h4><a href="#product">Overview</a><a href="dashboard.html" data-go="dashboard">Dashboard</a><a href="classes.html">Academics</a><a href="grades.html">Gradebook</a></div>
+          <div><h4>Solutions</h4><a href="#solutions">For administrators</a><a href="#solutions">For teachers</a><a href="#solutions">For families</a><a href="#solutions">For staff</a></div>
+          <div><h4>Company</h4><a href="#stories">Our story</a><a href="#stories">Customers</a><a href="#footer" data-toast="We're hiring! Careers portal opens soon.">Careers</a><a href="login.html">Contact</a></div>
+          <div><h4>Resources</h4><a href="#footer" data-toast="Help center documentation is available inside the portal.">Help center</a><a href="#product">Product updates</a><a href="#product">Security</a><a href="#footer" data-toast="All Elevar services are operational (99.98% uptime).">Status</a></div>
+        </div>
+        <div class="container footer-bottom"><span>© 2026 Elevar. Made for brighter school days.</span><div><a href="#footer" data-toast="Elevar Privacy Policy: student records are encrypted end-to-end.">Privacy</a><a href="#footer" data-toast="Elevar Terms of Service.">Terms</a><a href="#footer" data-toast="Cookie preferences saved.">Cookies</a></div></div>
+      </footer>
+    </div>
+  </main>
+
+  <div class="toast" data-toast-message role="status" aria-live="polite"><span><svg class="icon"><use href="#i-check-circle"/></svg></span><p></p></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f0f4f9">
+  <meta name="description" content="Elevar student dashboard — summary report, schedule, linked teachers, and projects.">
+  <title>Dashboard — Elevar</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 2.5 20.3 11l9.2 1.4-6.7 6.4 1.7 9.1-8.5-4.6-8.5 4.6 1.7-9.1-6.7-6.4L11.7 11 16 2.5Z" fill="currentColor"/><path d="m16 9.2 1.8 3.8 4.1.6-3 2.9.7 4.1-3.6-2-3.6 2 .7-4.1-3-2.9 4.1-.6L16 9.2Z" fill="var(--logo-cut, #fff)"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.57 15 1.7 1.7 0 0 0 3 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.57 1.7 1.7 0 0 0 10 3V3h4v.08a1.7 1.7 0 0 0 1.06 1.52 1.7 1.7 0 0 0 1.88-.34L17 4.2 19.83 7l-.06.06A1.7 1.7 0 0 0 19.43 9 1.7 1.7 0 0 0 21 10h.08v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 1.2-3.1 1.8 1.8 0 0 1 1.2-3.1H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><path d="M7.5 10h.01M10 6.5h.01M14.5 6.5h.01M17 10h.01"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  </svg>
+
+  <div class="page dashboard-page is-active" id="dashboard-page" aria-label="Student dashboard">
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+
+    <!-- Left Dark Navy Sidebar -->
+    <aside class="dash-sidebar" data-sidebar>
+      <div class="dash-sidebar-header">
+        <a class="dash-brand" href="index.html" title="Back to website">
+          <span class="dash-brand-icon"><svg class="icon"><use href="#i-logo"/></svg></span>
+          <span>elevar<span class="brand-dot">.</span></span>
+        </a>
+      </div>
+
+      <nav class="dash-nav" aria-label="Sidebar navigation">
+        <a class="dash-nav-item is-active" href="dashboard.html" data-dash-tab="dashboard" aria-current="page">
+          <svg class="icon"><use href="#i-grid"/></svg>
+          <span>Dashboard</span>
+          <svg class="icon chevron"><use href="#i-down"/></svg>
+        </a>
+
+        <a class="dash-nav-item" href="classes.html" data-dash-tab="classes">
+          <svg class="icon"><use href="#i-book"/></svg>
+          <span>My Classes</span>
+        </a>
+
+        <a class="dash-nav-item" href="grades.html" data-dash-tab="grades">
+          <svg class="icon"><use href="#i-clipboard"/></svg>
+          <span>My Grades</span>
+        </a>
+
+        <a class="dash-nav-item" href="schedule.html" data-dash-tab="schedule">
+          <svg class="icon"><use href="#i-calendar"/></svg>
+          <span>Schedule</span>
+        </a>
+
+        <a class="dash-nav-item" href="messages.html" data-dash-tab="messages">
+          <svg class="icon"><use href="#i-mail"/></svg>
+          <span>Messages</span>
+          <span class="dash-nav-badge" data-unread-badge>6</span>
+        </a>
+
+        <a class="dash-nav-item" href="settings.html" data-dash-tab="settings">
+          <svg class="icon"><use href="#i-settings"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="dash-sidebar-footer">
+        <a class="dash-sidebar-user" href="settings.html">
+          <span class="dash-sidebar-avatar" data-user-initials>AM</span>
+          <div class="dash-sidebar-user-meta">
+            <b data-user-name>Alex Morgan</b>
+            <small data-user-role>Administrator</small>
+          </div>
+        </a>
+        <button class="dash-customize-btn" data-customizer-open>
+          <svg class="icon"><use href="#i-palette"/></svg>
+          <span>Customize</span>
+        </button>
+        <button class="dash-logout-btn" data-logout>
+          <svg class="icon"><use href="#i-logout"/></svg>
+          <span>Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Container -->
+    <main class="dash-main-area">
+      <!-- Mobile Navigation Header -->
+      <header class="dash-mobile-bar">
+        <button class="icon-button dash-menu-toggle" data-sidebar-toggle aria-label="Toggle menu">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+        <div class="dash-mobile-title">
+          <span class="dash-brand-icon mini"><svg class="icon"><use href="#i-logo"/></svg></span>
+          <b>elevar.</b>
+        </div>
+        <a class="dash-mobile-profile" href="settings.html" aria-label="Open profile">
+          <span data-user-initials>AM</span>
+        </a>
+      </header>
+
+      <div class="dash-view is-active" id="dash-view-dashboard">
+        <!-- Top Row: Summary report -->
+        <div class="dash-section-header">
+          <h1 class="dash-page-title">Summary report</h1>
+          <div class="dash-dropdown-container">
+            <button class="dash-select-btn" id="dash-semester-btn" aria-haspopup="true" aria-expanded="false">
+              <span id="dash-current-semester">2nd semester</span>
+              <svg class="icon"><use href="#i-down"/></svg>
+            </button>
+            <div class="dash-dropdown-popover" id="dash-semester-menu">
+              <button class="dash-popover-item" data-semester="1st semester">1st semester</button>
+              <button class="dash-popover-item is-selected" data-semester="2nd semester">2nd semester</button>
+              <button class="dash-popover-item" data-semester="Summer session">Summer session</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blue Summary Box -->
+        <div class="dash-blue-box dash-summary-grid">
+          <div class="dash-summary-card">
+            <div class="dash-card-title">Attendance</div>
+            <div class="dash-card-metric" id="sum-attendance">20<span class="dash-card-denom">/20</span></div>
+            <div class="dash-card-desc" id="sum-attendance-desc">Great, you always attending class, keep it up!</div>
+          </div>
+
+          <div class="dash-summary-card">
+            <div class="dash-card-title">Homework</div>
+            <div class="dash-card-metric" id="sum-homework">129<span class="dash-card-denom">/130</span></div>
+            <div class="dash-card-desc" id="sum-homework-desc">Don't forget about your next homework!</div>
+          </div>
+
+          <div class="dash-summary-card">
+            <div class="dash-card-title">Rating</div>
+            <div class="dash-card-metric" id="sum-rating">91<span class="dash-card-denom">/100</span></div>
+            <div class="dash-card-desc" id="sum-rating-desc">Great, you always attending class, keep it up!</div>
+          </div>
+        </div>
+
+        <!-- Middle Row: Schedule + Aside -->
+        <div class="dash-middle-layout">
+          <!-- Left: My schedule -->
+          <div class="dash-shedule-column">
+            <h2 class="dash-page-title">My schedule</h2>
+            <div class="dash-blue-box dash-shedule-box">
+              <!-- Mini Calendar -->
+              <div class="dash-calendar">
+                <div class="dash-cal-header">
+                  <span class="dash-cal-title" id="cal-month-name">April 2025</span>
+                  <div class="dash-cal-nav">
+                    <button class="dash-cal-btn" id="cal-btn-prev" aria-label="Previous month">&lt;</button>
+                    <button class="dash-cal-btn" id="cal-btn-next" aria-label="Next month">&gt;</button>
+                  </div>
+                </div>
+                <div class="dash-cal-grid-head">
+                  <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+                </div>
+                <div class="dash-cal-grid-body" id="cal-days-grid">
+                  <span class="dash-cal-day is-muted">30</span>
+                  <span class="dash-cal-day is-muted">31</span>
+                  <span class="dash-cal-day">1</span>
+                  <span class="dash-cal-day">2</span>
+                  <span class="dash-cal-day">3</span>
+                  <span class="dash-cal-day is-active">4</span>
+                  <span class="dash-cal-day">5</span>
+                  <span class="dash-cal-day">6</span>
+                  <span class="dash-cal-day">7</span>
+                  <span class="dash-cal-day">8</span>
+                  <span class="dash-cal-day">9</span>
+                  <span class="dash-cal-day">10</span>
+                  <span class="dash-cal-day">11</span>
+                  <span class="dash-cal-day">12</span>
+                  <span class="dash-cal-day">13</span>
+                  <span class="dash-cal-day">14</span>
+                  <span class="dash-cal-day">15</span>
+                  <span class="dash-cal-day">16</span>
+                  <span class="dash-cal-day">17</span>
+                  <span class="dash-cal-day">18</span>
+                  <span class="dash-cal-day">19</span>
+                  <span class="dash-cal-day">20</span>
+                  <span class="dash-cal-day">21</span>
+                  <span class="dash-cal-day">22</span>
+                  <span class="dash-cal-day">23</span>
+                  <span class="dash-cal-day">24</span>
+                  <span class="dash-cal-day">25</span>
+                  <span class="dash-cal-day">26</span>
+                  <span class="dash-cal-day">27</span>
+                  <span class="dash-cal-day">28</span>
+                  <span class="dash-cal-day">29</span>
+                  <span class="dash-cal-day">30</span>
+                  <span class="dash-cal-day is-muted">1</span>
+                  <span class="dash-cal-day is-muted">2</span>
+                  <span class="dash-cal-day is-muted">3</span>
+                </div>
+              </div>
+
+              <!-- 4 White Lesson Cards -->
+              <div class="dash-lesson-cards">
+                <div class="dash-lesson-card" data-lesson="cv">
+                  <div class="dash-lesson-badge">11</div>
+                  <div class="dash-lesson-divider"></div>
+                  <div class="dash-lesson-details">
+                    <b>Computer Vision</b>
+                    <small>25 Lessons</small>
+                  </div>
+                  <div class="dash-lesson-time">15:00 - 16:00</div>
+                </div>
+
+                <div class="dash-lesson-card" data-lesson="ethics">
+                  <div class="dash-lesson-badge">25</div>
+                  <div class="dash-lesson-divider"></div>
+                  <div class="dash-lesson-details">
+                    <b>AI Ethics & Philosophy</b>
+                    <small>40 Lessons</small>
+                  </div>
+                  <div class="dash-lesson-time">16:00 - 17:00</div>
+                </div>
+
+                <div class="dash-lesson-card" data-lesson="datascience">
+                  <div class="dash-lesson-badge">12</div>
+                  <div class="dash-lesson-divider"></div>
+                  <div class="dash-lesson-details">
+                    <b>Data Science for AI</b>
+                    <small>20 Lessons</small>
+                  </div>
+                  <div class="dash-lesson-time">17:00 - 18:00</div>
+                </div>
+
+                <div class="dash-lesson-card" data-lesson="nn">
+                  <div class="dash-lesson-badge">16</div>
+                  <div class="dash-lesson-divider"></div>
+                  <div class="dash-lesson-details">
+                    <b>Neural Networks & Deep Learning</b>
+                    <small>35 Lessons</small>
+                  </div>
+                  <div class="dash-lesson-time">18:00 - 19:00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Linked Teachers & Upcoming Events -->
+          <div class="dash-aside-column">
+            <div class="dash-aside-card">
+              <!-- Linked Teachers -->
+              <div class="dash-aside-block">
+                <h3 class="dash-aside-heading">Linked teachers</h3>
+                <div class="dash-teachers-list">
+                  <div class="dash-teacher-row">
+                    <div class="dash-teacher-text">
+                      <b>Dr. Alice Roberts</b>
+                      <small>Neural Networks & Deep Learning</small>
+                    </div>
+                    <button class="dash-mail-action" data-open-chat="Dr. Alice Roberts" aria-label="Message Dr. Alice Roberts">
+                      <svg class="icon"><use href="#i-mail"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="dash-teacher-row">
+                    <div class="dash-teacher-text">
+                      <b>Prof. John Smith</b>
+                      <small>AI Ethics & Philosophy</small>
+                    </div>
+                    <button class="dash-mail-action" data-open-chat="Prof. John Smith" aria-label="Message Prof. John Smith">
+                      <svg class="icon"><use href="#i-mail"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="dash-teacher-row">
+                    <div class="dash-teacher-text">
+                      <b>Mr. Peter Green</b>
+                      <small>Computer Vision</small>
+                    </div>
+                    <button class="dash-mail-action" data-open-chat="Mr. Peter Green" aria-label="Message Mr. Peter Green">
+                      <svg class="icon"><use href="#i-mail"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="dash-teacher-row">
+                    <div class="dash-teacher-text">
+                      <b>Prof. Michael Brown</b>
+                      <small>Data Science for AI</small>
+                    </div>
+                    <button class="dash-mail-action" data-open-chat="Prof. Michael Brown" aria-label="Message Prof. Michael Brown">
+                      <svg class="icon"><use href="#i-mail"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Upcoming Events -->
+              <div class="dash-aside-block">
+                <h3 class="dash-aside-heading">Upcoming events</h3>
+                <div class="dash-events-list">
+                  <div class="dash-event-item" data-event="creative-arts">
+                    <img class="dash-event-img" src="assets/event-creative-arts.jpg" alt="AI in Creative Arts">
+                    <div class="dash-event-meta">
+                      <b>AI in Creative Arts: Can Machines be Artists?</b>
+                      <div class="dash-event-time">
+                        <span>10 April 2025</span>
+                        <span>16:00</span>
+                      </div>
+                    </div>
+                    <button class="dash-event-more" data-event-open="creative-arts" aria-label="Event details">
+                      <svg class="icon"><use href="#i-more"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="dash-event-item" data-event="healthcare">
+                    <img class="dash-event-img" src="assets/event-healthcare.jpg" alt="AI in Healthcare">
+                    <div class="dash-event-meta">
+                      <b>AI in Healthcare: Revolutionizing Patient Care</b>
+                      <div class="dash-event-time">
+                        <span>12 April 2025</span>
+                        <span>12:00</span>
+                      </div>
+                    </div>
+                    <button class="dash-event-more" data-event-open="healthcare" aria-label="Event details">
+                      <svg class="icon"><use href="#i-more"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: My projects -->
+        <div class="dash-projects-container">
+          <div class="dash-projects-head">
+            <h2 class="dash-page-title">My projects</h2>
+            <a class="dash-link-see-all" href="classes.html">See all</a>
+          </div>
+          <div class="dash-projects-grid">
+            <article class="dash-project-card" data-project="energy">
+              <div class="dash-project-media">
+                <img src="assets/project-energy.jpg" alt="AI and Sustainable Energy">
+              </div>
+              <h3 class="dash-project-caption">AI and Sustainable Energy: Powering a Greener Future</h3>
+            </article>
+
+            <article class="dash-project-card" data-project="nlp">
+              <div class="dash-project-media">
+                <img src="assets/project-nlp.jpg" alt="Natural Language Processing">
+              </div>
+              <h3 class="dash-project-caption">Natural Language Processing in Business Communication</h3>
+            </article>
+
+            <article class="dash-project-card" data-project="robotics">
+              <div class="dash-project-media">
+                <img src="assets/project-robotics.jpg" alt="Robots and Beyond">
+              </div>
+              <h3 class="dash-project-caption">Robots and Beyond: AI in Robotics and Automation</h3>
+            </article>
+
+            <article class="dash-project-card" data-project="finance">
+              <div class="dash-project-media">
+                <img src="assets/project-finance.jpg" alt="AI in Finance">
+              </div>
+              <h3 class="dash-project-caption">AI in Finance: Transforming Risk Management and Trading</h3>
+            </article>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="dash-modal-backdrop" id="dash-modal-backdrop" aria-hidden="true">
+    <div class="dash-modal" role="dialog" aria-modal="true" aria-labelledby="dash-modal-title">
+      <div class="dash-modal-head">
+        <h3 id="dash-modal-title">Details</h3>
+        <button class="icon-button" data-modal-close aria-label="Close modal"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="dash-modal-body" id="dash-modal-body"></div>
+      <div class="dash-modal-footer" id="dash-modal-footer"></div>
+    </div>
+  </div>
+
+  <aside class="customizer" data-customizer-panel aria-label="Customize dashboard" aria-hidden="true">
+    <div class="customizer-head"><div><span class="feature-icon mini"><svg class="icon"><use href="#i-palette"/></svg></span><div><h2>Make it yours</h2><p>Customize your workspace</p></div></div><button class="icon-button" data-customizer-close aria-label="Close customizer"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="customizer-section"><label>Accent color</label><div class="accent-options"><button class="accent-swatch is-active" data-accent="indigo" style="--swatch:#6d5ce7" aria-label="Indigo accent"></button><button class="accent-swatch" data-accent="emerald" style="--swatch:#169b78" aria-label="Emerald accent"></button><button class="accent-swatch" data-accent="coral" style="--swatch:#e66a55" aria-label="Coral accent"></button><button class="accent-swatch" data-accent="ocean" style="--swatch:#2684d8" aria-label="Ocean accent"></button><button class="accent-swatch" data-accent="violet" style="--swatch:#a159d1" aria-label="Violet accent"></button></div></div>
+    <div class="customizer-section"><label>Appearance</label><div class="appearance-options"><button class="is-active" data-appearance="light"><svg class="icon"><use href="#i-sun"/></svg> Light</button><button data-appearance="dark"><svg class="icon"><use href="#i-moon"/></svg> Dark</button></div></div>
+    <div class="customizer-section"><label>Corner style</label><div class="radius-options"><button class="is-active" data-radius="soft">Soft</button><button data-radius="round">Round</button><button data-radius="sharp">Sharp</button></div></div>
+    <div class="customizer-section"><label>Layout density</label><div class="density-options"><button class="is-active" data-density="comfortable">Comfortable</button><button data-density="compact">Compact</button></div></div>
+    <div class="customizer-preview"><span class="preview-dot"></span><div><b>Live preview</b><small>Changes apply instantly</small></div><svg class="icon"><use href="#i-check-circle"/></svg></div>
+    <button class="button button-secondary button-full" data-customizer-reset>Reset to default</button>
+  </aside>
+  <div class="toast" data-toast-message role="status" aria-live="polite"><span><svg class="icon"><use href="#i-check-circle"/></svg></span><p></p></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
